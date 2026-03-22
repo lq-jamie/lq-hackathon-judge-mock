@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LQ Hackathon Live Judge Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(10, 21, 38, 0.82);
+      --panel-2: rgba(16, 31, 54, 0.72);
+      --line: rgba(132, 172, 255, 0.18);
+      --text: #edf4ff;
+      --muted: #8ea6c9;
+      --cyan: #69e4ff;
+      --lime: #c7ff6a;
+      --violet: #a993ff;
+      --hot: #ff7db8;
+      --shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background:
+      radial-gradient(circle at top left, rgba(105,228,255,.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(169,147,255,.12), transparent 30%),
+      linear-gradient(180deg, #06101b 0%, #081321 45%, #050c16 100%);
+      color: var(--text); font-family: 'IBM Plex Sans', sans-serif; }
+
+    .noise::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 10px 10px;
+      opacity: .08; pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    .wrap { max-width: 1520px; margin: 0 auto; padding: 24px; }
+
+    .topbar {
+      display: grid; grid-template-columns: 1.2fr auto auto; gap: 18px; align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid var(--line); border-radius: 22px; padding: 18px 22px; box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .kicker {
+      font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0; font-family: 'Archivo Expanded', sans-serif; font-size: clamp(26px, 3vw, 44px); line-height: 1.02;
+      letter-spacing: -.03em;
+    }
+
+    .sub {
+      color: var(--muted); margin-top: 10px; max-width: 70ch; font-size: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 12px 16px;
+      backdrop-filter: blur(12px); box-shadow: var(--shadow); white-space: nowrap; font-size: 13px;
+    }
+
+    .pill strong { color: var(--lime); }
+
+    .stage {
+      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px, .9fr); gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+      border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 18px 20px; border-bottom: 1px solid rgba(132,172,255,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+    }
+
+    .panel-title {
+      font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+    }
+
+    .dotline { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 18px rgba(199,255,106,.8); }
+
+    .submission {
+      padding: 20px;
+      display: grid; gap: 18px;
+    }
+
+    .hero-card {
+      position: relative; border-radius: 24px; overflow: hidden; min-height: 420px;
+      background:
+        linear-gradient(135deg, rgba(105,228,255,.10), rgba(169,147,255,.10)),
+        url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80') center/cover;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(4,11,20,.12) 0%, rgba(4,11,20,.50) 55%, rgba(4,11,20,.9) 100%);
+    }
+
+    .hero-content {
+      position: absolute; inset: auto 0 0 0; padding: 26px;
+      display: grid; gap: 12px;
+    }
+
+    .tagrow { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      border: 1px solid rgba(255,255,255,.16); background: rgba(5,10,18,.46); padding: 8px 11px; border-radius: 999px;
+      font-size: 12px; color: #dfeaff;
+    }
+
+    .project-title {
+      font-family: 'Archivo Expanded', sans-serif; font-size: clamp(28px, 4vw, 54px); line-height: .97; margin: 0;
+      max-width: 13ch;
+    }
+
+    .project-sub { max-width: 70ch; color: #d1dcf1; font-size: 15px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .mini {
+      border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 16px;
+      background: var(--panel-2);
+    }
+
+    .mini-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .mini strong { display: block; font-size: 18px; line-height: 1.2; }
+    .mini p { margin: 8px 0 0; color: #c2d0ea; font-size: 13px; }
+
+    .linkgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .linkcard {
+      text-decoration: none; color: inherit; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+      padding: 16px; background: rgba(7,15,28,.72); transition: .18s ease;
+    }
+    .linkcard:hover { transform: translateY(-2px); border-color: rgba(105,228,255,.35); }
+    .linkcard .mini-label { margin-bottom: 10px; }
+
+    .judge-feed { padding: 18px; display: grid; gap: 14px; }
+
+    .message {
+      border: 1px solid rgba(255,255,255,.08); background: rgba(7,15,28,.76); border-radius: 22px; padding: 16px 16px 14px;
+    }
+
+    .message.me {
+      background: linear-gradient(180deg, rgba(105,228,255,.10), rgba(7,15,28,.82));
+      border-color: rgba(105,228,255,.24);
+    }
+
+    .meta { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 10px; }
+    .message p { margin: 0; color: #edf4ff; font-size: 14px; line-height: 1.55; }
+    .message ul { margin: 10px 0 0 18px; color: #d3dff3; }
+
+    .verdict {
+      display: grid; gap: 10px; border-radius: 24px; padding: 18px;
+      background: linear-gradient(180deg, rgba(199,255,106,.09), rgba(7,15,28,.86));
+      border: 1px solid rgba(199,255,106,.18);
+    }
+
+    .verdict h3 { margin: 0; font-family: 'Archivo Expanded', sans-serif; font-size: 22px; }
+    .scoreline { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #d8e7a9; }
+
+    .scorebar {
+      height: 12px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.08);
+    }
+    .scorebar > span {
+      display: block; height: 100%; width: 84%;
+      background: linear-gradient(90deg, var(--lime), var(--cyan));
+      box-shadow: 0 0 18px rgba(105,228,255,.35);
+    }
+
+    .hosts {
+      margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+
+    .cam {
+      position: relative; min-height: 190px; border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08); box-shadow: var(--shadow);
+      background: linear-gradient(135deg, rgba(169,147,255,.32), rgba(105,228,255,.18), rgba(255,125,184,.12));
+    }
+
+    .cam::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.24), transparent 22%),
+                  linear-gradient(180deg, transparent 0%, rgba(4,11,20,.72) 100%);
+    }
+
+    .cam-inner { position: absolute; inset: auto 0 0 0; padding: 16px; }
+    .cam-name { font-family: 'Archivo Expanded', sans-serif; font-size: 22px; margin: 0 0 6px; }
+    .cam-role { color: #d3def4; font-size: 13px; }
+
+    .ticker {
+      margin-top: 18px; border-radius: 18px; padding: 14px 18px; border: 1px solid var(--line); background: rgba(4,11,20,.76);
+      color: #cfe1ff; font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 1100px) {
+      .stage { grid-template-columns: 1fr; }
+      .cards, .linkgrid, .hosts, .topbar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="noise">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="kicker">LegalQuants Live Review Format</div>
+        <h1>Hackathon judging as a show, not a spreadsheet.</h1>
+        <div class="sub">A mock livestream screen where Jamie and Ray test projects live on the left, LQClaw delivers structured analysis on the right, and the audience gets something that actually feels like an event.</div>
+      </div>
+      <div class="pill">Format: <strong>Live commentary + AI verdict</strong></div>
+      <div class="pill">Input: <strong>Project profile URL</strong></div>
+    </div>
+
+    <div class="stage">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Submission Stage</div>
+          <div class="dotline"><span class="dot"></span> Live project review</div>
+        </div>
+        <div class="submission">
+          <div class="hero-card">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <div class="tagrow">
+                <span class="tag">LQ002 Hackathon</span>
+                <span class="tag">Category: Contracts</span>
+                <span class="tag">Practice Area: In-house / Commercial</span>
+              </div>
+              <h2 class="project-title">Oscar LQ — buyer redlines, live.</h2>
+              <div class="project-sub">An AI in-house counsel workflow that monitors its own inbox, surfaces a buyer redline, proposes a sensible fallback on indemnities and liability cap, and returns a tracked-changes DOCX through chat.</div>
+            </div>
+          </div>
+
+          <div class="cards">
+            <div class="mini">
+              <div class="mini-label">Builder</div>
+              <strong>Artur Serov</strong>
+              <p>Generalist in-house counsel profile across corp/commercial, real estate, privacy, AI and compliance.</p>
+            </div>
+            <div class="mini">
+              <div class="mini-label">Why it matters</div>
+              <strong>Inbox → judgment → execution</strong>
+              <p>The interesting claim is not redlining itself. It is heartbeat-driven triage plus supervised execution.</p>
+            </div>
+            <div class="mini">
+              <div class="mini-label">Live host prompt</div>
+              <strong>What breaks first?</strong>
+              <p>Test whether the workflow survives messy real-world attachments, cumulative markups and unclear instructions.</p>
+            </div>
+          </div>
+
+          <div class="linkgrid">
+            <a class="linkcard" href="#">
+              <div class="mini-label">Project profile</div>
+              <strong>legalquants.com/hackathon/oscar-lq</strong>
+            </a>
+            <a class="linkcard" href="#">
+              <div class="mini-label">Demo video</div>
+              <strong>5 min walkthrough</strong>
+            </a>
+            <a class="linkcard" href="#">
+              <div class="mini-label">LinkedIn post</div>
+              <strong>Public narrative / traction</strong>
+            </a>
+            <a class="linkcard" href="#">
+              <div class="mini-label">Repo</div>
+              <strong>Implementation / truth layer</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">LQClaw judge feed</div>
+          <div class="dotline"><span class="dot"></span> Structured verdict mode</div>
+        </div>
+        <div class="judge-feed">
+          <div class="message me">
+            <div class="meta">Jamie + Ray → LQClaw</div>
+            <p>Judge this submission from the project profile URL. We are live. Give us one-line verdict, strongest point, weakest point, one pressure-test question, and provisional score.</p>
+          </div>
+
+          <div class="verdict">
+            <div class="meta">LQClaw verdict</div>
+            <h3>Strong workflow instinct, but the truth boundary is where the story lives.</h3>
+            <div class="scoreline">
+              <span>Provisional score</span>
+              <strong>8.4 / 10</strong>
+            </div>
+            <div class="scorebar"><span></span></div>
+          </div>
+
+          <div class="message">
+            <div class="meta">What it is actually doing</div>
+            <p>This is not “AI writes a contract.” It is an inbox-native legal ops workflow: detect a task, frame the commercial issue, propose a compromise, execute tracked changes, deliver work product back into the channel.</p>
+          </div>
+
+          <div class="message">
+            <div class="meta">Strongest point</div>
+            <p>The best part is the workflow choice. Email triage + supervised redlining is a much more credible in-house wedge than generic “chat with your documents.” It maps to something counsel actually do all day.</p>
+          </div>
+
+          <div class="message">
+            <div class="meta">Weakest point</div>
+            <p>It is still unclear what is real versus staged. Is the inbox polling live? Is the fallback reasoning consistent across varied markups? Can it handle layered counterparty redlines without manual cleanup?</p>
+          </div>
+
+          <div class="message">
+            <div class="meta">Pressure-test question</div>
+            <ul>
+              <li>What happens when the buyer markup contains internal redlines, conflicting comments, and an attachment chain with multiple versions?</li>
+              <li>Where does the human intervene before the draft goes back out?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="hosts">
+      <div class="cam">
+        <div class="cam-inner">
+          <h3 class="cam-name">Jamie</h3>
+          <div class="cam-role">Host / operator / frontier evangelist</div>
+        </div>
+      </div>
+      <div class="cam">
+        <div class="cam-inner">
+          <h3 class="cam-name">Ray</h3>
+          <div class="cam-role">Co-host / commentator / hype man with taste</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <strong>Broadcast rhythm:</strong> project intro → hosts click around live → project profile URL sent to LQClaw → hosts keep talking while analysis loads → LQClaw verdict lands → hosts react → audience comments → move to next submission.
+    </div>
+
+    <div class="footer">
+      <span>Mockup goal: make hackathon judging feel like demo day crossed with sports commentary.</span>
+      <span>Designed for GitHub Pages deployment.</span>
+    </div>
+  </div>
+</body>
+</html>
