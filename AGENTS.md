@@ -204,3 +204,11 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
+
+## Version Control
+
+This workspace is tracked in a private Git repository.
+
+When you make durable changes to tracked workspace files (identity, instructions, memory, scripts, heartbeat logic, local operating docs), commit them with a clear message.
+
+Do not blindly `git add .`. Stage intentionally. Keep secrets, runtime state, generated artifacts, bulky outputs, and nested repos out of commits unless explicitly requested.
