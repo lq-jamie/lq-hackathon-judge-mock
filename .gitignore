@@ -1,0 +1,42 @@
+# Secrets
+client_secret.json
+.env
+.env.*
+*.pem
+*.key
+
+# OpenClaw runtime/local state
+.openclaw/
+.clawhub/lock.json
+memory/*.json
+
+# Dependencies / virtual environments
+node_modules/
+.venv/
+
+# Generated artifacts / scratch
+*.log
+*.tmp
+*.tar.gz
+response.json
+
+# Generated exports and binary outputs
+*.pdf
+*.docx
+*.html
+
+# Daily-drop generated assets
+daily-drop/
+daily_drop_*.png
+
+# Dated scratch/journal files at workspace root
+20[0-9][0-9]-*.md
+
+# Nested repos / separate projects
+LQ-memory/
+legalquants-landing/
+lq-digests-site/
+openclawconfig/
+
+# OS/editor noise
+.DS_Store
